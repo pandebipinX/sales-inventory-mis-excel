@@ -2,7 +2,7 @@
 
 A weekly report, a monthly report and an executive dashboard, built in Excel (browser version) from 10,000 sales rows and 5,000 inventory records covering January 2023 to December 2025.
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](dashboard.png)
 
 ## Business problem
 
@@ -35,7 +35,7 @@ Amounts have no stated currency.
 
 ## Approach
 
-1. **Profile and clean.** Checked types, keys, nulls, duplicates and totals. Logged every issue (see [docs/data_issues_log.md](docs/data_issues_log.md)).
+1. **Profile and clean.** Checked types, keys, nulls, duplicates and totals. Logged every issue (see [docs/data_issues_log.md](data_issues_log.md)).
 2. **Flatten the star schema.** Excel formulas and pivots need every field in one table, so Category, Brand, Region, Channel and City were brought into the fact tables with INDEX/MATCH.
 3. **Add helper columns.** GrossSales, DiscountAmt, WeekStart (Monday), MonthStart, Year, MonthNum, Orders, Closing_Valid and LowStock.
 4. **Build PivotTables.** Week-on-week and year-on-year growth use Show Values As > % Difference From.
@@ -50,8 +50,8 @@ Amounts have no stated currency.
 | Monthly report | KPI cards, 36-month trend, sales by month and year, year-over-year growth table, category by region heat map, top 5 products |
 | Dashboard | KPI cards, monthly trend, sales by category, region and channel, sales by year with YoY %, inventory health (average closing stock, low-stock records and share) |
 
-![Weekly report](screenshots/weekly_report.png)
-![Monthly report](screenshots/monthly_report.png)
+![Weekly report](weekly_report.png)
+![Monthly report](monthly_report.png)
 
 ## Key findings
 
@@ -63,7 +63,7 @@ Amounts have no stated currency.
 | 4 | Discounting is flat and not tiered by channel | 9.9% of gross sales on average; Retail 9.87%, Wholesale 9.95% |
 | 5 | Stock risk is material | 642 of 4,997 valid records (12.8%) are below 100 units; 345 (6.9%) are at zero |
 
-Details and recommendations: [docs/insights.md](docs/insights.md).
+Details and recommendations: [docs/insights.md](insights.md).
 
 ## Assumptions and limitations
 
@@ -83,9 +83,9 @@ Data cleaning and validation, INDEX/MATCH lookups, helper columns, PivotTables a
 ```
 README.md
 TBM_Sales_Inventory_Dashboard.xlsx   workbook with all sheets and pivots
-docs/insights.md                     findings and recommendations
-docs/data_issues_log.md              data-quality log
-screenshots/                         report and dashboard images
+insights.md                     findings and recommendations
+data_issues_log.md              data-quality log
+png                              report and dashboard images
 ```
 
 Open the workbook and use Data > Refresh All to refresh every pivot.
