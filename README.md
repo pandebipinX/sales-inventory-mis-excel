@@ -42,6 +42,42 @@ Amounts have no stated currency.
 5. **Build the reports.** KPI cards read the pivot totals with GETPIVOTDATA. Charts are PivotCharts.
 6. **Reconcile.** Pivot totals were tied back to the source (total sales 62,604,329.89, 10,000 orders) and spot-checked by ID against the raw file.
 
+## Workflow
+
+How raw data became reports, and how the reports connect to decisions.
+
+```mermaid
+flowchart LR
+    A["Source data<br/>TBM_Project_Data.xlsx<br/>FactSales, FactInventory,<br/>DimDate, DimProduct,<br/>DimCustomer, DimStore"] --> B["Clean and log errors<br/>20+ issues fixed and recorded"]
+    B --> C["Flatten tables<br/>INDEX/MATCH adds Category,<br/>Brand, City from dimensions"]
+    C --> D["PivotTables<br/>weekly_pivots,<br/>Monthly_pivots"]
+    D --> E["Weekly_Report<br/>Monthly_Report"]
+    D --> F["Dashboard<br/>GETPIVOTDATA KPI cards,<br/>2025 view"]
+    E --> G["Reconcile totals to source<br/>62.6M sales, 10,000 orders"]
+    F --> G
+    G --> H["Insights and decisions"]
+```
+
+### Steps
+
+| Step | What I did | Output |
+|------|-----------|--------|
+| 1. Scope | Used the BI Man S&OP Business Requirements Document to decide which reports to build | Report list: weekly, monthly, dashboard |
+| 2. Clean | Checked the fact and dimension tables, logged 20+ data errors and fixed them | Clean tables (e.g. `clean_factInventory`) |
+| 3. Flatten | Added Category, Brand and City to the fact tables with INDEX/MATCH, because browser Excel has no Power Query | One flat table per fact |
+| 4. Summarise | Built PivotTables on separate back-end sheets | `weekly_pivots`, `Monthly_pivots` |
+| 5. Report | Built the reports from the pivots | `Weekly_Report`, `Monthly_Report`, `Dashboard` |
+| 6. Reconcile | Tied report totals back to the source data | 62.6M sales, 10,000 orders match |
+| 7. Interpret | Read the reports for trends and exceptions | Findings below |
+
+### From findings to decisions
+
+| Finding | Decision it informs |
+|---------|--------------------|
+| Sales growth slowed from +5.6% (2024) to +0.8% (2025) | Where to investigate demand first |
+| Household (-4.7%) and Wholesale (-1.7%) drove the slowdown | Which category and channel need attention |
+| 12.8% of inventory records are below 100 units | Which products to review for restocking |
+
 ## Reports
 
 | Report | Contents |
